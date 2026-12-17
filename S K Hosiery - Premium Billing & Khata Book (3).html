@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>S K Hosiery - Billing & Khata Book</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2pdf.js for direct PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+      color: #0f172a;
+    }
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #f1f5f9;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .home-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #ffffff;
+    }
+    .sub-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+    }
+    .premium-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .menu-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
+    }
+    .menu-row:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .menu-row:active {
+      transform: scale(0.985);
+      background-color: #f8fafc;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); opacity: 0.95; }
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-blue:active { transform: scale(0.98); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    }
+    .btn-emerald:active { transform: scale(0.98); }
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    .btn-amber:active { transform: scale(0.98); }
+    .btn-soft {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-soft:active { background: #cbd5e1; transform: scale(0.98); }
+    .btn-outline {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .btn-outline:active { background: #f8fafc; transform: scale(0.98); }
+    .box-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      background-color: #f8fafc;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .box-input:focus {
+      background-color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .segmented-wrap {
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .segmented-btn {
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .segmented-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .segmented-btn.active.gst-on {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 99999;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    /* Print Preview Fullscreen Modal */
+    .preview-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+    }
+    .preview-overlay.open { display: flex; }
+    .invoice-paper {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    }
+
+    @media print {
+      @page { margin: 10mm; }
+      body {
+        background: #ffffff !important;
+      }
+      .no-print, #appRoot, #modalBackdrop, #toast {
+        display: none !important;
+      }
+      #previewOverlay {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+      }
+      #previewToolbar {
+        display: none !important;
+      }
+      #previewScroll {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .invoice-paper {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main Dynamic Content -->
+    <div id="appRoot" class="flex-1 flex flex-col no-print"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- Reusable Modal -->
+  <div id="modalBackdrop" class="modal-backdrop no-print">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-sm tracking-wide">Select</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-sm font-bold">✕</button>
+      </div>
+      <div id="modalBody" class="p-4 max-h-[72vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Print View & PDF Download Modal -->
+  <div id="previewOverlay" class="preview-overlay">
+    <div id="previewToolbar" class="bg-slate-900 text-white px-3 py-3 flex items-center justify-between gap-2 border-b border-slate-700 shrink-0">
+      <button onclick="closePrintPreview()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold flex items-center gap-1">
+        ← Close
+      </button>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold flex items-center gap-1.5 shadow">
+          <span>🖨️</span> <span>Print</span>
+        </button>
+        <button id="downloadPdfBtn" onclick="downloadCurrentPdf()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold flex items-center gap-1.5 shadow">
+          <span>⬇️</span> <span>PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="previewScroll" class="flex-1 overflow-y-auto p-3 sm:p-6">
+      <div id="invoiceSheet" class="invoice-paper"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STORAGE KEYS & INITIAL SEED DATA
+    // =========================================================================
+    const STORAGE_KEY = 'sk_hosiery_app_data_v1';
+
+    const DEFAULT_DATA = {
+      shop: {
+        name: 'S K HOSIERY',
+        displayName: 'S K Hosiery',
+        phone: '7004919174',
+        address: 'Main Market, Bihar',
+        gstNo: '',
+        owner: 'S K Hosiery'
+      },
+      products: [
+        { id: 1, name: 'Ns Lower', size: '26/30', rate: 75, minQty: 10, stock: 120, date: '26-09-2026 17:26' },
+        { id: 2, name: 'Ns Lower', size: '32/36', rate: 85, minQty: 10, stock: 95, date: '26-09-2026 17:27' },
+        { id: 3, name: 'Ns Lower', size: '38/40', rate: 105, minQty: 10, stock: 80, date: '26-09-2026 17:30' },
+        { id: 4, name: 'Ns Lower', size: '42', rate: 110, minQty: 10, stock: 60, date: '26-09-2026 17:30' }
+      ],
+      sales: [],
+      purchases: [
+        {
+          id: 'PUR-00001',
+          partyName: 'Ashok ji',
+          mobile: '',
+          address: '',
+          partyGst: '',
+          productSummary: 'Total Bill',
+          items: [
+            { product: 'Total Bill', size: '-', qty: 1, rate: 208649, total: 208649 }
+          ],
+          subtotal: 208649,
+          gstEnabled: false,
+          gstRate: 0,
+          gstAmount: 0,
+          total: 208649,
+          paid: 120000,
+          due: 88649,
+          date: '05-12-2026 16:15'
+        }
+      ],
+      payments: [
+        {
+          id: 'PAY-00001',
+          type: 'purchase',
+          billId: 'PUR-00001',
+          partyName: 'Ashok ji',
+          amount: 120000,
+          note: 'Initial Jama',
+          date: '05-12-2026 16:15'
+        }
+      ],
+      returns: [],
+      counters: {
+        sale: 1,
+        purchase: 2,
+        payment: 2,
+        return: 1,
+        product: 5
+      }
+    };
+
+    let state = loadData();
+    let currentScreen = 'home';
+    let currentPdfFilename = 'SK_Hosiery_Invoice.pdf';
+
+    // Temporary form state for Sale & Purchase bills
+    let saleDraft = createEmptyDraft('Ns Lower', '26/30', 75);
+    let purchaseDraft = createEmptyDraft('', '4XL', 0);
+    let editingProductId = null;
+
+    function createEmptyDraft(defaultProd, defaultSize, defaultRate) {
+      return {
+        customerName: '',
+        mobile: '',
+        address: '',
+        customerGst: '',
+        gst: false,
+        gstRate: 5,
+        product: defaultProd,
+        size: defaultSize,
+        qty: 1,
+        rate: defaultRate,
+        items: [],
+        paid: 0
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+          ...parsed,
+          shop: { ...DEFAULT_DATA.shop, ...(parsed.shop || {}) },
+          counters: { ...DEFAULT_DATA.counters, ...(parsed.counters || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatNow() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatCurrency(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatIntCurrency(num) {
+      return '₹' + Math.round(Number(num || 0)).toLocaleString('en-IN');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function navigate(screen) {
+      currentScreen = screen;
+      window.scrollTo(0, 0);
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // SUB-PAGE HEADER
+    // =========================================================================
+    function renderSubHeader(pageTitle) {
+      return `
+        <header class="sub-header px-3.5 py-3 flex items-center gap-3 sticky top-0 z-20 shadow-md">
+          <button onclick="navigate('home')" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold shrink-0">
+            ←
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="font-extrabold text-sm tracking-wide leading-tight truncate">${escapeHtml(state.shop.name)}</div>
+            <div class="text-[11px] text-slate-300 font-medium leading-tight">${escapeHtml(pageTitle || state.shop.phone)}</div>
+          </div>
+          <button onclick="navigate('home')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white shrink-0">
+            HOME
+          </button>
+        </header>
+      `;
+    }
+
+    // =========================================================================
+    // CALCULATIONS
+    // =========================================================================
+    function getKhataSummary() {
+      const denaBaki = state.purchases.reduce((sum, p) => sum + Number(p.due || 0), 0);
+      const lenaBaki = state.sales.reduce((sum, s) => sum + Number(s.due || 0), 0);
+      const totalPurchase = state.purchases.reduce((sum, p) => sum + Number(p.total || 0), 0);
+      const totalPurchasePaid = state.purchases.reduce((sum, p) => sum + Number(p.paid || 0), 0);
+      const totalSale = state.sales.reduce((sum, s) => sum + Number(s.total || 0), 0);
+      const totalSalePaid = state.sales.reduce((sum, s) => sum + Number(s.paid || 0), 0);
+      const totalLenDen = totalPurchase + totalPurchasePaid + totalSale + totalSalePaid;
+      return { denaBaki, lenaBaki, totalLenDen, totalPurchase, totalPurchasePaid, totalSale, totalSalePaid };
+    }
+
+    function getDraftTotals(mode) {
+      const isSale = mode === 'sale';
+      const d = isSale ? saleDraft : purchaseDraft;
+      const subtotal = d.items.reduce((s, it) => s + Number(it.total), 0);
+      const rate = (isSale && d.gst) ? Number(d.gstRate || 0) : 0;
+      const gstAmount = (subtotal * rate) / 100;
+      const total = subtotal + gstAmount;
+      const due = Math.max(0, total - Number(d.paid || 0));
+      return { subtotal, gstRate: rate, gstAmount, cgst: gstAmount / 2, sgst: gstAmount / 2, total, due };
+    }
+
+    // =========================================================================
+    // MAIN RENDER SWITCHER
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('appRoot');
+      switch (currentScreen) {
+        case 'home': root.innerHTML = renderHome(); break;
+        case 'sell': root.innerHTML = renderBillScreen('sale'); break;
+        case 'purchase': root.innerHTML = renderBillScreen('purchase'); break;
+        case 'khata': root.innerHTML = renderKhata(); break;
+        case 'khata-purchase-due': root.innerHTML = renderKhataPending('purchase'); break;
+        case 'khata-purchase-paid': root.innerHTML = renderKhataPayments('purchase'); break;
+        case 'khata-sale-due': root.innerHTML = renderKhataPending('sale'); break;
+        case 'khata-sale-paid': root.innerHTML = renderKhataPayments('sale'); break;
+        case 'khata-all': root.innerHTML = renderKhataAll(); break;
+        case 'payment-entry': root.innerHTML = renderPaymentEntry(); break;
+        case 'payment-form-purchase': root.innerHTML = renderPaymentForm('purchase'); break;
+        case 'payment-form-sale': root.innerHTML = renderPaymentForm('sale'); break;
+        case 'products':
+        case 'rate-list': root.innerHTML = renderProductList(); break;
+        case 'return': root.innerHTML = renderReturns(); break;
+        case 'stock': root.innerHTML = renderStock(); break;
+        case 'invoice': root.innerHTML = renderInvoices(); break;
+        case 'shop-info': root.innerHTML = renderShopInfo(); break;
+        case 'reports': root.innerHTML = renderReports(); break;
+        case 'offline-data': root.innerHTML = renderOfflineData(); break;
+        case 'backup': root.innerHTML = renderBackup(); break;
+        default: root.innerHTML = renderHome();
+      }
+    }
+
+    // =========================================================================
+    // 1. PREMIUM HOME DASHBOARD
+    // =========================================================================
+    function renderHome() {
+      const k = getKhataSummary();
+      const menuItems = [
+        { key: 'sell', icon: '🛒', bg: 'bg-blue-50 text-blue-700', title: 'SELL', sub: 'GST & Non-GST Sale Bill' },
+        { key: 'purchase', icon: '📦', bg: 'bg-amber-50 text-amber-700', title: 'PURCHASE', sub: 'Purchase + Supplier Entry' },
+        { key: 'return', icon: '🔁', bg: 'bg-rose-50 text-rose-700', title: 'RETURN', sub: 'Sale & Purchase Returns' },
+        { key: 'stock', icon: '📊', bg: 'bg-emerald-50 text-emerald-700', title: 'STOCK', sub: 'Current + Low Stock Alerts' },
+        { key: 'rate-list', icon: '💰', bg: 'bg-violet-50 text-violet-700', title: 'RATE LIST', sub: 'Product + Size + Rates' },
+        { key: 'invoice', icon: '🧾', bg: 'bg-cyan-50 text-cyan-700', title: 'INVOICE', sub: 'GST + Non-GST + PDF Print' },
+        { key: 'khata', icon: '📒', bg: 'bg-yellow-50 text-yellow-700', title: 'KHATA BOOK', sub: 'Party Ledger + Dena + Lena' },
+        { key: 'products', icon: '👕', bg: 'bg-orange-50 text-orange-700', title: 'PRODUCT', sub: 'Add + View + Edit + Delete' },
+        { key: 'shop-info', icon: '🏪', bg: 'bg-indigo-50 text-indigo-700', title: 'SHOP INFORMATION', sub: 'Name, Phone, GSTIN' },
+        { key: 'reports', icon: '📑', bg: 'bg-purple-50 text-purple-700', title: 'REPORTS', sub: 'Business Summary' },
+        { key: 'offline-data', icon: '💾', bg: 'bg-teal-50 text-teal-700', title: 'OFFLINE DATA', sub: 'View / Reset / Clear' },
+        { key: 'backup', icon: '☁️', bg: 'bg-green-50 text-green-700', title: 'BACKUP / RECOVERY', sub: 'Download & Restore JSON' }
+      ];
+
+      return `
+        <header class="home-header px-4 pt-5 pb-6 rounded-b-3xl shadow-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-2xl shadow-inner">👑</div>
+              <div>
+                <h1 class="text-lg font-extrabold tracking-wide leading-tight">${escapeHtml(state.shop.displayName)}</h1>
+                <p class="text-xs text-blue-100 font-medium mt-0.5">📞 ${escapeHtml(state.shop.phone)} • Billing ERP</p>
+              </div>
+            </div>
+            <button onclick="navigate('shop-info')" class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-sm" title="Shop Settings">⚙️</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 mt-5">
+            <div onclick="navigate('khata-purchase-due')" class="bg-white/12 border border-white/20 rounded-2xl p-3 cursor-pointer backdrop-blur-sm">
+              <div class="text-[11px] font-semibold text-blue-100">देना बाकी (Payable)</div>
+              <div class="text-lg font-extrabold text-white mt-0.5">${formatIntCurrency(k.denaBaki)}</div>
+            </div>
+            <div onclick="navigate('khata-sale-due')" class="bg-white/12 border border-white/20 rounded-2xl p-3 cursor-pointer backdrop-blur-sm">
+              <div class="text-[11px] font-semibold text-blue-100">लेना बाकी (Receivable)</div>
+              <div class="text-lg font-extrabold text-emerald-300 mt-0.5">${formatIntCurrency(k.lenaBaki)}</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="p-3.5 space-y-2.5 pb-8 -mt-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-1 pt-1">All Modules</div>
+          <div class="space-y-2">
+            ${menuItems.map(item => `
+              <div onclick="navigate('${item.key}')" class="menu-row px-3.5 py-3 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center text-lg shrink-0">${item.icon}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-extrabold text-[13.5px] tracking-wide text-slate-900">${item.title}</div>
+                  <div class="text-[11.5px] text-slate-500 truncate">${item.sub}</div>
+                </div>
+                <span class="text-slate-400 font-bold text-sm">›</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. NEW SALE BILL (GST / NON-GST TOGGLE) & PURCHASE BILL
+    // =========================================================================
+    function renderBillScreen(mode) {
+      const isSale = mode === 'sale';
+      const draft = isSale ? saleDraft : purchaseDraft;
+      const productOptions = [...new Set(state.products.map(p => p.name))];
+      const currentLineTotal = Number(draft.qty || 0) * Number(draft.rate || 0);
+      const t = getDraftTotals(mode);
+      const records = isSale ? state.sales : state.purchases;
+
+      return `
+        ${renderSubHeader(isSale ? 'New Sale Bill' : 'New Purchase Bill')}
+        <div class="p-3 space-y-3 pb-10">
+          <div class="premium-card p-4 space-y-3">
+            <!-- Title + GST / Non-GST Toggle -->
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm">
+                  <span class="w-7 h-7 rounded-lg ${isSale ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'} flex items-center justify-center text-sm">${isSale ? '🛒' : '📦'}</span>
+                  <span>${isSale ? 'NEW SALE BILL' : 'NEW PURCHASE BILL'}</span>
+                </div>
+                ${isSale ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${draft.gst ? 'bg-blue-100 text-blue-700' : 'bg-slate-200 text-slate-700'}">${draft.gst ? `GST ${draft.gstRate}%` : 'Non-GST'}</span>` : ''}
+              </div>
+
+              ${isSale ? `
+                <div class="segmented-wrap">
+                  <button type="button" onclick="setSaleGstMode(false)" class="segmented-btn ${!draft.gst ? 'active' : ''}">Non-GST Bill</button>
+                  <button type="button" onclick="setSaleGstMode(true)" class="segmented-btn ${draft.gst ? 'active gst-on' : ''}">GST Tax Invoice</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- GST Rate & Optional Customer GSTIN -->
+            ${isSale && draft.gst ? `
+              <div class="grid grid-cols-12 gap-2.5 bg-blue-50/70 border border-blue-200 rounded-xl p-2.5">
+                <div class="col-span-5">
+                  <label class="block text-[11px] font-bold text-blue-900 mb-1">GST Rate (%)</label>
+                  <select class="box-input py-2 text-xs font-bold" onchange="setSaleGstRate(this.value)">
+                    <option value="5" ${Number(draft.gstRate) === 5 ? 'selected' : ''}>5% (2.5%+2.5%)</option>
+                    <option value="12" ${Number(draft.gstRate) === 12 ? 'selected' : ''}>12% (6%+6%)</option>
+                    <option value="18" ${Number(draft.gstRate) === 18 ? 'selected' : ''}>18% (9%+9%)</option>
+                    <option value="28" ${Number(draft.gstRate) === 28 ? 'selected' : ''}>28% (14%+14%)</option>
+                  </select>
+                </div>
+                <div class="col-span-7">
+                  <label class="block text-[11px] font-bold text-blue-900 mb-1">Customer GSTIN (Optional)</label>
+                  <input type="text" class="box-input py-2 text-xs uppercase" placeholder="22AAAAA0000A1Z5"
+                    value="${escapeHtml(draft.customerGst || '')}"
+                    oninput="updateDraft('${mode}', 'customerGst', this.value)" />
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Customer Details -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">${isSale ? 'Customer Name:' : 'Supplier / Party Name:'}</label>
+              <input type="text" class="box-input" placeholder="${isSale ? 'Customer ka naam likhein...' : 'Supplier ka naam likhein...'}"
+                value="${escapeHtml(draft.customerName)}"
+                oninput="updateDraft('${mode}', 'customerName', this.value)" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number:</label>
+                <input type="tel" class="box-input" placeholder="Mobile dalein..."
+                  value="${escapeHtml(draft.mobile)}"
+                  oninput="updateDraft('${mode}', 'mobile', this.value)" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Address:</label>
+                <input type="text" class="box-input" placeholder="Pura address..."
+                  value="${escapeHtml(draft.address)}"
+                  oninput="updateDraft('${mode}', 'address', this.value)" />
+              </div>
+            </div>
+
+            <hr class="border-slate-200" />
+
+            <!-- Product -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Product / Item (उदा. NS Lower):</label>
+              <input type="text" list="prodDataList" class="box-input"
+                placeholder="${isSale ? 'Product ka naam...' : "Type 'NS' to select NS Group..."}"
+                value="${escapeHtml(draft.product)}"
+                oninput="updateDraft('${mode}', 'product', this.value)" />
+              <datalist id="prodDataList">
+                ${productOptions.map(p => `<option value="${escapeHtml(p)}"></option>`).join('')}
+              </datalist>
+            </div>
+
+            <!-- Size + Buttons -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Size:</label>
+              <div class="flex items-center gap-1.5">
+                <input type="text" class="box-input font-bold flex-1 min-w-0"
+                  value="${escapeHtml(draft.size)}"
+                  oninput="updateDraft('${mode}', 'size', this.value)" />
+                <button type="button" onclick="openSizeSelector('${mode}')" class="btn-primary px-3 py-2.5 text-xs shrink-0">SELECT</button>
+                <button type="button" onclick="openSizeEditor('${mode}')" class="btn-amber px-2.5 py-2.5 text-xs shrink-0">EDIT</button>
+                <button type="button" onclick="openQuickAddProduct('${mode}')" class="btn-emerald px-2.5 py-2.5 text-xs shrink-0">+ADD</button>
+              </div>
+            </div>
+
+            <!-- Qty, Rate, + ADD -->
+            <div class="grid grid-cols-12 gap-2 items-end">
+              <div class="col-span-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Qty:</label>
+                <input type="number" min="1" class="box-input font-bold"
+                  value="${draft.qty}"
+                  oninput="updateDraftQtyRate('${mode}', 'qty', this.value)" />
+              </div>
+              <div class="col-span-5">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Rate (₹/pc):</label>
+                <input type="number" min="0" step="any" class="box-input font-bold"
+                  value="${draft.rate}"
+                  oninput="updateDraftQtyRate('${mode}', 'rate', this.value)" />
+              </div>
+              <div class="col-span-4">
+                <button type="button" onclick="addLineItem('${mode}')" class="btn-blue w-full py-2.5 text-xs flex items-center justify-center gap-1">
+                  <span>➕</span> <span>ADD</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="linePreview-${mode}" class="text-xs text-slate-600 font-semibold bg-slate-100 rounded-lg px-2.5 py-1.5">
+              Current Item: ${draft.qty || 0} pcs × ₹${draft.rate || 0} = ₹${currentLineTotal}
+            </div>
+
+            <!-- Added Line Items -->
+            ${draft.items.length > 0 ? `
+              <div class="border border-slate-200 rounded-xl overflow-hidden">
+                <div class="bg-slate-800 text-white px-2.5 py-2 text-[11px] font-bold grid grid-cols-12 gap-1">
+                  <div class="col-span-5">Item (Size)</div>
+                  <div class="col-span-2 text-center">Qty</div>
+                  <div class="col-span-2 text-right">Rate</div>
+                  <div class="col-span-3 text-right">Total</div>
+                </div>
+                <div class="divide-y divide-slate-200 bg-white">
+                  ${draft.items.map((it, idx) => `
+                    <div class="px-2.5 py-2.5 text-xs grid grid-cols-12 gap-1 items-center">
+                      <div class="col-span-5 font-semibold truncate">
+                        ${escapeHtml(it.product)} <span class="text-slate-500">(${escapeHtml(it.size)})</span>
+                      </div>
+                      <div class="col-span-2 text-center font-medium">${it.qty}</div>
+                      <div class="col-span-2 text-right">₹${it.rate}</div>
+                      <div class="col-span-3 text-right font-bold flex items-center justify-end gap-1.5">
+                        <span>₹${it.total}</span>
+                        <button onclick="removeLineItem('${mode}', ${idx})" class="w-5 h-5 rounded-full bg-red-50 text-red-600 font-bold text-[10px]">✕</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Totals Box -->
+            <div class="bg-slate-50 rounded-xl p-3.5 space-y-2 border border-slate-200">
+              ${isSale && draft.gst ? `
+                <div class="flex justify-between text-xs text-slate-600 font-semibold">
+                  <span>Subtotal:</span>
+                  <span>${formatCurrency(t.subtotal)}</span>
+                </div>
+                <div class="flex justify-between text-xs text-slate-600 font-semibold">
+                  <span>CGST (${(t.gstRate / 2)}%):</span>
+                  <span>${formatCurrency(t.cgst)}</span>
+                </div>
+                <div class="flex justify-between text-xs text-slate-600 font-semibold">
+                  <span>SGST (${(t.gstRate / 2)}%):</span>
+                  <span>${formatCurrency(t.sgst)}</span>
+                </div>
+                <hr class="border-slate-200" />
+              ` : ''}
+              <div class="flex justify-between items-center font-extrabold text-[15px] text-slate-900">
+                <span>Grand Total:</span>
+                <span>${formatCurrency(t.total)}</span>
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-xs text-blue-700">Jama / Paid Amount:</span>
+                <input type="number" min="0" step="any"
+                  class="box-input w-28 text-right font-bold py-1.5 bg-white"
+                  value="${draft.paid}"
+                  oninput="updateDraftPaid('${mode}', this.value)" />
+              </div>
+              <div class="flex justify-between items-center font-extrabold text-sm text-rose-600 pt-1">
+                <span>Due Amount:</span>
+                <span id="duePreview-${mode}">${formatCurrency(t.due)}</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <button type="button" onclick="saveBillRecord('${mode}')" class="btn-primary w-full py-3.5 text-sm tracking-wide flex items-center justify-center gap-2">
+              <span>💾</span>
+              <span>${isSale ? 'SAVE RECORD TO SALE' : 'SAVE RECORD TO PURCHASE'}</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="openDraftPrintPreview('${mode}')" class="btn-blue py-2.5 text-xs flex items-center justify-center gap-1.5">
+                <span>👁️</span> <span>PRINT VIEW</span>
+              </button>
+              <button type="button" onclick="openDraftPrintPreview('${mode}', true)" class="btn-emerald py-2.5 text-xs flex items-center justify-center gap-1.5">
+                <span>📄</span> <span>SAVE PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Records -->
+          <div class="pt-1">
+            <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider px-1 mb-2">
+              ${isSale ? 'Recent Sale Records' : 'Recent Purchase Records'}
+            </h3>
+            ${records.length === 0 ? `
+              <div class="premium-card p-4 text-center text-xs text-slate-500">अभी कोई record नहीं है।</div>
+            ` : `
+              <div class="space-y-2.5">
+                ${records.slice().reverse().map(rec => `
+                  <div class="premium-card p-3.5 text-xs space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <span class="font-extrabold text-slate-900 text-sm">${escapeHtml(rec.id)}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${rec.gstEnabled ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">
+                        ${rec.gstEnabled ? `GST ${rec.gstRate || 5}%` : 'Non-GST'}
+                      </span>
+                    </div>
+                    <div class="text-slate-700 font-semibold">पार्टी: ${escapeHtml(rec.partyName || 'Cash Customer')}</div>
+                    <div class="text-slate-500">${escapeHtml(rec.productSummary)} • ${escapeHtml(rec.date)}</div>
+                    <div class="font-bold text-slate-900 pt-0.5">
+                      कुल: ${formatIntCurrency(rec.total)} | जमा: ${formatIntCurrency(rec.paid)} | <span class="text-rose-600">बाकी: ${formatIntCurrency(rec.due)}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1.5">
+                      <button onclick="openSavedPrintPreview('${mode}', '${escapeHtml(rec.id)}', false)" class="btn-outline py-2 text-xs">👁️ Print View</button>
+                      <button onclick="openSavedPrintPreview('${mode}', '${escapeHtml(rec.id)}', true)" class="btn-emerald py-2 text-xs">⬇️ Save PDF</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function setSaleGstMode(enabled) {
+      saleDraft.gst = enabled;
+      if (enabled && !saleDraft.gstRate) saleDraft.gstRate = 5;
+      render();
+    }
+
+    function setSaleGstRate(val) {
+      saleDraft.gstRate = Number(val || 5);
+      render();
+    }
+
+    function updateDraft(mode, field, value) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      d[field] = value;
+    }
+
+    function updateDraftQtyRate(mode, field, value) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      d[field] = Number(value || 0);
+      const preview = document.getElementById(`linePreview-${mode}`);
+      if (preview) {
+        preview.textContent = `Current Item: ${d.qty || 0} pcs × ₹${d.rate || 0} = ₹${(d.qty || 0) * (d.rate || 0)}`;
+      }
+    }
+
+    function updateDraftPaid(mode, value) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      d.paid = Number(value || 0);
+      const t = getDraftTotals(mode);
+      const el = document.getElementById(`duePreview-${mode}`);
+      if (el) el.textContent = formatCurrency(t.due);
+    }
+
+    function addLineItem(mode) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      const prod = (d.product || '').trim();
+      const size = (d.size || '-').trim();
+      const qty = Number(d.qty || 0);
+      const rate = Number(d.rate || 0);
+      if (!prod) { showToast('Please enter Product / Item name'); return; }
+      if (qty <= 0) { showToast('Quantity must be at least 1'); return; }
+      d.items.push({ product: prod, size, qty, rate, total: qty * rate });
+      d.qty = 1;
+      showToast('Item added to bill');
+      render();
+    }
+
+    function removeLineItem(mode, idx) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      d.items.splice(idx, 1);
+      render();
+    }
+
+    function openSizeSelector(mode) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      const searchProd = (d.product || '').trim().toLowerCase();
+      let list = state.products;
+      if (searchProd) {
+        const filtered = state.products.filter(p => p.name.toLowerCase().includes(searchProd));
+        if (filtered.length > 0) list = filtered;
+      }
+      if (list.length === 0) {
+        openModal('Select Size', `<p class="text-sm text-slate-600">No products saved yet.</p>`);
+        return;
+      }
+      openModal('Select Product / Size', `
+        <div class="space-y-2">
+          ${list.map(p => `
+            <button onclick="selectProductSize('${mode}', ${p.id})" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:bg-blue-50 flex justify-between items-center">
+              <div>
+                <div class="font-bold text-sm text-slate-900">${escapeHtml(p.name)} — ${escapeHtml(p.size)}</div>
+                <div class="text-xs text-slate-500">Min: ${p.minQty} pcs | Stock: ${p.stock || 0}</div>
+              </div>
+              <div class="font-extrabold text-emerald-700 text-sm">₹${p.rate}</div>
+            </button>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    function selectProductSize(mode, productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      d.product = p.name;
+      d.size = p.size;
+      d.rate = p.rate;
+      closeModal();
+      render();
+    }
+
+    function openSizeEditor(mode) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      openModal('Edit Size & Rate', `
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-700">Edit Size</label>
+            <input id="editSizeInp" class="box-input mt-1 font-bold" value="${escapeHtml(d.size)}" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700">Rate Per Piece (₹)</label>
+            <input id="editRateInp" type="number" class="box-input mt-1 font-bold" value="${d.rate}" />
+          </div>
+          <button onclick="applySizeEdit('${mode}')" class="btn-amber w-full py-2.5 text-sm">UPDATE</button>
+        </div>
+      `);
+    }
+
+    function applySizeEdit(mode) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      d.size = document.getElementById('editSizeInp').value.trim();
+      d.rate = Number(document.getElementById('editRateInp').value || 0);
+      closeModal();
+      render();
+    }
+
+    function openQuickAddProduct(mode) {
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      openModal('Add New Product / Size', `
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-700">Product Name</label>
+            <input id="qaName" class="box-input mt-1" value="${escapeHtml(d.product)}" placeholder="e.g. Ns Lower" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700">Size</label>
+            <input id="qaSize" class="box-input mt-1" placeholder="e.g. 4XL" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700">Sale Rate (₹)</label>
+            <input id="qaRate" type="number" class="box-input mt-1" placeholder="0" />
+          </div>
+          <button onclick="saveQuickProduct('${mode}')" class="btn-emerald w-full py-2.5 text-sm">+ SAVE PRODUCT</button>
+        </div>
+      `);
+    }
+
+    function saveQuickProduct(mode) {
+      const name = document.getElementById('qaName').value.trim();
+      const size = document.getElementById('qaSize').value.trim();
+      const rate = Number(document.getElementById('qaRate').value || 0);
+      if (!name || !size) { showToast('Enter Product Name & Size'); return; }
+      state.products.push({ id: state.counters.product++, name, size, rate, minQty: 10, stock: 0, date: formatNow() });
+      saveData();
+      const d = mode === 'sale' ? saleDraft : purchaseDraft;
+      d.product = name; d.size = size; d.rate = rate;
+      closeModal();
+      showToast('Product saved!');
+      render();
+    }
+
+    function saveBillRecord(mode) {
+      const isSale = mode === 'sale';
+      const d = isSale ? saleDraft : purchaseDraft;
+      let items = [...d.items];
+      if (items.length === 0) {
+        if (!d.product || Number(d.qty) <= 0 || Number(d.rate) <= 0) {
+          showToast('Add at least one item to save bill');
+          return;
+        }
+        items.push({ product: d.product.trim(), size: (d.size || '-').trim(), qty: Number(d.qty), rate: Number(d.rate), total: Number(d.qty) * Number(d.rate) });
+      }
+
+      const subtotal = items.reduce((s, it) => s + Number(it.total), 0);
+      const gstEnabled = isSale && d.gst;
+      const gstRate = gstEnabled ? Number(d.gstRate || 5) : 0;
+      const gstAmount = (subtotal * gstRate) / 100;
+      const total = subtotal + gstAmount;
+      const paid = Number(d.paid || 0);
+      const due = Math.max(0, total - paid);
+      const prefix = isSale ? 'SAL' : 'PUR';
+      const num = isSale ? state.counters.sale++ : state.counters.purchase++;
+      const billId = `${prefix}-${String(num).padStart(5, '0')}`;
+      const productSummary = items.length === 1 ? `${items[0].product} (${items[0].size})` : `${items.length} Items`;
+
+      const record = {
+        id: billId,
+        partyName: d.customerName.trim() || (isSale ? 'Cash Customer' : 'Supplier'),
+        mobile: d.mobile.trim(),
+        address: d.address.trim(),
+        partyGst: (d.customerGst || '').trim().toUpperCase(),
+        productSummary,
+        items,
+        subtotal,
+        gstEnabled,
+        gstRate,
+        gstAmount,
+        total,
+        paid,
+        due,
+        date: formatNow()
+      };
+
+      if (isSale) state.sales.push(record);
+      else state.purchases.push(record);
+
+      if (paid > 0) {
+        state.payments.push({
+          id: `PAY-${String(state.counters.payment++).padStart(5, '0')}`,
+          type: mode, billId, partyName: record.partyName, amount: paid,
+          note: `Initial Jama on ${billId}`, date: record.date
+        });
+      }
+
+      items.forEach(it => {
+        const match = state.products.find(p => p.name.toLowerCase() === it.product.toLowerCase() && p.size.toLowerCase() === it.size.toLowerCase());
+        if (match) match.stock = Math.max(0, Number(match.stock || 0) + (isSale ? -Number(it.qty) : Number(it.qty)));
+      });
+
+      saveData();
+      if (isSale) saleDraft = createEmptyDraft('Ns Lower', '26/30', 75);
+      else purchaseDraft = createEmptyDraft('', '4XL', 0);
+      showToast(`${billId} saved successfully!`);
+      render();
+    }
+
+    // =========================================================================
+    // 3. PRINT VIEW MODAL & DIRECT PDF DOWNLOAD
+    // =========================================================================
+    function openDraftPrintPreview(mode, autoPdf = false) {
+      const isSale = mode === 'sale';
+      const d = isSale ? saleDraft : purchaseDraft;
+      const items = d.items.length > 0 ? d.items : (d.product ? [{ product: d.product, size: d.size, qty: d.qty, rate: d.rate, total: d.qty * d.rate }] : []);
+      if (items.length === 0) {
+        showToast('Add an item first to preview bill');
+        return;
+      }
+      const subtotal = items.reduce((s, i) => s + Number(i.total), 0);
+      const gstEnabled = isSale && d.gst;
+      const gstRate = gstEnabled ? Number(d.gstRate || 5) : 0;
+      const gstAmount = (subtotal * gstRate) / 100;
+      const total = subtotal + gstAmount;
+      const due = Math.max(0, total - Number(d.paid || 0));
+
+      showPrintPreview({
+        title: isSale ? (gstEnabled ? 'TAX INVOICE (GST)' : 'SALE BILL (NON-GST)') : 'PURCHASE BILL',
+        id: 'DRAFT',
+        partyName: d.customerName || (isSale ? 'Cash Customer' : 'Supplier'),
+        mobile: d.mobile,
+        address: d.address,
+        partyGst: d.customerGst,
+        date: formatNow(),
+        items, subtotal, gstEnabled, gstRate, gstAmount, total, paid: d.paid, due
+      }, autoPdf);
+    }
+
+    function openSavedPrintPreview(mode, id, autoPdf = false) {
+      const list = mode === 'sale' ? state.sales : state.purchases;
+      const b = list.find(x => x.id === id);
+      if (!b) return;
+      showPrintPreview({
+        title: mode === 'sale' ? (b.gstEnabled ? 'TAX INVOICE (GST)' : 'SALE BILL (NON-GST)') : 'PURCHASE BILL',
+        ...b
+      }, autoPdf);
+    }
+
+    function showPrintPreview(b, autoPdf = false) {
+      currentPdfFilename = `SK_Hosiery_Bill_${(b.id || 'DRAFT').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
+      const cgst = (Number(b.gstAmount || 0) / 2);
+      const sgst = cgst;
+      const sheet = document.getElementById('invoiceSheet');
+      sheet.innerHTML = `
+        <div style="border: 1.5px solid #0f172a; border-radius: 8px; overflow: hidden; font-family: Inter, Arial, sans-serif;">
+          <!-- Invoice Top Header -->
+          <div style="background: #0f172a; color: #fff; padding: 16px 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+            <div>
+              <div style="font-size: 20px; font-weight: 800; letter-spacing: 0.5px;">${escapeHtml(state.shop.name)}</div>
+              <div style="font-size: 12px; color: #cbd5e1; margin-top: 2px;">${escapeHtml(state.shop.address || '')}</div>
+              <div style="font-size: 12px; color: #e2e8f0; margin-top: 2px;">Ph: ${escapeHtml(state.shop.phone)}</div>
+              ${state.shop.gstNo ? `<div style="font-size: 11px; color: #93c5fd; margin-top: 2px;">GSTIN: ${escapeHtml(state.shop.gstNo)}</div>` : ''}
+            </div>
+            <div style="text-align: right;">
+              <div style="display:inline-block; background:#2563eb; color:#fff; font-size:10px; font-weight:800; padding:4px 10px; border-radius:999px; letter-spacing:0.6px;">${escapeHtml(b.title)}</div>
+              <div style="font-size: 12px; font-weight: 700; margin-top: 8px;">Bill No: ${escapeHtml(b.id)}</div>
+              <div style="font-size: 11px; color: #cbd5e1;">Date: ${escapeHtml(b.date)}</div>
+            </div>
+          </div>
+
+          <!-- Party Info -->
+          <div style="padding: 12px 18px; background: #f8fafc; border-bottom: 1px solid #cbd5e1; font-size: 12px;">
+            <div style="font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase;">Bill To / Party Details</div>
+            <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(b.partyName)}</div>
+            <div style="color: #334155; margin-top: 2px;">
+              ${b.mobile ? `Mobile: ${escapeHtml(b.mobile)}` : ''}
+              ${b.mobile && b.address ? ' • ' : ''}
+              ${b.address ? `${escapeHtml(b.address)}` : ''}
+            </div>
+            ${b.partyGst ? `<div style="color:#1e3a8a; font-weight:700; margin-top:2px;">GSTIN: ${escapeHtml(b.partyGst)}</div>` : ''}
+          </div>
+
+          <!-- Items Table -->
+          <div style="padding: 12px 18px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+              <thead>
+                <tr style="background: #e2e8f0; color: #0f172a;">
+                  <th style="text-align: left; padding: 8px; border: 1px solid #cbd5e1;">#</th>
+                  <th style="text-align: left; padding: 8px; border: 1px solid #cbd5e1;">Product / Item</th>
+                  <th style="text-align: center; padding: 8px; border: 1px solid #cbd5e1;">Size</th>
+                  <th style="text-align: center; padding: 8px; border: 1px solid #cbd5e1;">Qty</th>
+                  <th style="text-align: right; padding: 8px; border: 1px solid #cbd5e1;">Rate</th>
+                  <th style="text-align: right; padding: 8px; border: 1px solid #cbd5e1;">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(b.items || []).map((it, i) => `
+                  <tr>
+                    <td style="padding: 8px; border: 1px solid #e2e8f0;">${i + 1}</td>
+                    <td style="padding: 8px; border: 1px solid #e2e8f0; font-weight: 600;">${escapeHtml(it.product)}</td>
+                    <td style="text-align: center; padding: 8px; border: 1px solid #e2e8f0;">${escapeHtml(it.size)}</td>
+                    <td style="text-align: center; padding: 8px; border: 1px solid #e2e8f0;">${it.qty}</td>
+                    <td style="text-align: right; padding: 8px; border: 1px solid #e2e8f0;">₹${it.rate}</td>
+                    <td style="text-align: right; padding: 8px; border: 1px solid #e2e8f0; font-weight: 700;">₹${it.total}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+
+            <!-- Totals -->
+            <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+              <div style="width: 240px; font-size: 12.5px; line-height: 1.8;">
+                ${b.gstEnabled ? `
+                  <div style="display:flex; justify-content:space-between;"><span>Subtotal:</span><span>${formatCurrency(b.subtotal)}</span></div>
+                  <div style="display:flex; justify-content:space-between;"><span>CGST (${(b.gstRate || 5)/2}%):</span><span>${formatCurrency(cgst)}</span></div>
+                  <div style="display:flex; justify-content:space-between;"><span>SGST (${(b.gstRate || 5)/2}%):</span><span>${formatCurrency(sgst)}</span></div>
+                ` : ''}
+                <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; color:#0f172a; border-top:1.5px solid #0f172a; border-bottom:1.5px solid #0f172a; padding:4px 0; margin:4px 0;">
+                  <span>Grand Total:</span>
+                  <span>${formatCurrency(b.total)}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; color:#059669; font-weight:700;"><span>Jama / Paid:</span><span>${formatCurrency(b.paid)}</span></div>
+                <div style="display:flex; justify-content:space-between; color:#dc2626; font-weight:800;"><span>Due Amount:</span><span>${formatCurrency(b.due)}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding: 10px 18px; border-top: 1px dashed #cbd5e1; display:flex; justify-content:space-between; font-size:11px; color:#64748b;">
+            <span>Thank you for your business!</span>
+            <span>Authorised Signatory</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('previewOverlay').classList.add('open');
+      if (autoPdf) {
+        setTimeout(() => downloadCurrentPdf(), 350);
+      }
+    }
+
+    function closePrintPreview() {
+      document.getElementById('previewOverlay').classList.remove('open');
+    }
+
+    function downloadCurrentPdf() {
+      const element = document.getElementById('invoiceSheet');
+      const btn = document.getElementById('downloadPdfBtn');
+      if (typeof html2pdf === 'undefined') {
+        showToast('PDF library offline. Use Print → Save as PDF.');
+        return;
+      }
+      const oldText = btn.innerHTML;
+      btn.innerHTML = '<span>⏳</span> <span>Saving...</span>';
+      btn.disabled = true;
+      const opt = {
+        margin: 8,
+        filename: currentPdfFilename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save().then(() => {
+        showToast('PDF downloaded!');
+      }).catch(() => {
+        showToast('Use Print → Save as PDF');
+      }).finally(() => {
+        btn.innerHTML = oldText;
+        btn.disabled = false;
+      });
+    }
+
+    function printKhataSummary() {
+      const k = getKhataSummary();
+      currentPdfFilename = `SK_Hosiery_Khata_Summary.pdf`;
+      document.getElementById('invoiceSheet').innerHTML = `
+        <div style="border:1.5px solid #0f172a; border-radius:8px; padding:18px; font-family:Inter,Arial,sans-serif;">
+          <h2 style="text-align:center; margin:0; font-size:20px; font-weight:800;">${escapeHtml(state.shop.name)} — KHATA SUMMARY</h2>
+          <p style="text-align:center; margin:4px 0 16px; font-size:12px; color:#475569;">Phone: ${escapeHtml(state.shop.phone)} • Date: ${formatNow()}</p>
+          <div style="display:grid; gap:10px; font-size:15px;">
+            <div style="padding:10px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; color:#b91c1c; font-weight:800;">देना बाकी (Payable): ${formatIntCurrency(k.denaBaki)}</div>
+            <div style="padding:10px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; color:#047857; font-weight:800;">लेना बाकी (Receivable): ${formatIntCurrency(k.lenaBaki)}</div>
+            <div style="padding:10px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; color:#1d4ed8; font-weight:800;">अब तक का कुल लेन-देन: ${formatIntCurrency(k.totalLenDen)}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('previewOverlay').classList.add('open');
+    }
+
+    // =========================================================================
+    // 4. KHATA BOOK
+    // =========================================================================
+    function renderKhata() {
+      const k = getKhataSummary();
+      return `
+        ${renderSubHeader('Khata Book')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="premium-card p-4 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Current Balance</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                <div class="text-[11px] font-bold text-rose-700">🔴 देना बाकी</div>
+                <div class="text-lg font-extrabold text-rose-700 mt-0.5">${formatIntCurrency(k.denaBaki)}</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                <div class="text-[11px] font-bold text-emerald-700">🟢 लेना बाकी</div>
+                <div class="text-lg font-extrabold text-emerald-700 mt-0.5">${formatIntCurrency(k.lenaBaki)}</div>
+              </div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex justify-between items-center">
+              <span class="text-xs font-bold text-blue-800">🔵 अब तक का कुल लेन-देन</span>
+              <span class="text-base font-extrabold text-blue-900">${formatIntCurrency(k.totalLenDen)}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="navigate('khata-purchase-due')" class="menu-row w-full p-3.5 text-sm font-bold flex items-center justify-between">
+              <span class="flex items-center gap-2.5"><span>📦</span><span>खरीदारी का खाता — देना बाकी</span></span><span>›</span>
+            </button>
+            <button onclick="navigate('khata-purchase-paid')" class="menu-row w-full p-3.5 text-sm font-bold flex items-center justify-between">
+              <span class="flex items-center gap-2.5"><span>💰</span><span>खरीदारी में जमा किये</span></span><span>›</span>
+            </button>
+            <button onclick="navigate('khata-sale-due')" class="menu-row w-full p-3.5 text-sm font-bold flex items-center justify-between">
+              <span class="flex items-center gap-2.5"><span>🛒</span><span>बेचे हुए सेल खाता — लेना बाकी</span></span><span>›</span>
+            </button>
+            <button onclick="navigate('khata-sale-paid')" class="menu-row w-full p-3.5 text-sm font-bold flex items-center justify-between">
+              <span class="flex items-center gap-2.5"><span>💵</span><span>सेल में जमा हुए / RECEIVE</span></span><span>›</span>
+            </button>
+            <button onclick="navigate('khata-all')" class="menu-row w-full p-3.5 text-sm font-bold flex items-center justify-between">
+              <span class="flex items-center gap-2.5"><span>🧾</span><span>सभी खाता / PRINT RECEIPT</span></span><span>›</span>
+            </button>
+          </div>
+
+          <button onclick="navigate('payment-entry')" class="btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
+            <span>➕</span> <span>पार्टी को पैसा जमा / PAYMENT ENTRY</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderKhataPending(type) {
+      const isPurchase = type === 'purchase';
+      const list = (isPurchase ? state.purchases : state.sales).filter(b => Number(b.due) > 0);
+      return `
+        ${renderSubHeader(isPurchase ? 'देना बाकी (Supplier)' : 'लेना बाकी (Customer)')}
+        <div class="p-3 space-y-3 pb-8">
+          ${list.length === 0 ? `
+            <div class="premium-card p-5 text-center text-sm text-slate-500">कोई बाकी bill नहीं है।</div>
+          ` : list.map(b => `
+            <div class="premium-card p-4 space-y-2.5 text-sm">
+              <div class="flex justify-between font-extrabold text-slate-900">
+                <span>Bill: ${escapeHtml(b.id)}</span>
+                <span class="text-rose-600">बाकी: ${formatIntCurrency(b.due)}</span>
+              </div>
+              <div class="text-xs text-slate-600 space-y-0.5">
+                <div><strong>पार्टी:</strong> ${escapeHtml(b.partyName)}</div>
+                <div><strong>Product:</strong> ${escapeHtml(b.productSummary)}</div>
+                <div>कुल: ${formatIntCurrency(b.total)} | जमा: ${formatIntCurrency(b.paid)} | Date: ${escapeHtml(b.date)}</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="openBillPaymentModal('${type}', '${escapeHtml(b.id)}')" class="btn-emerald py-2.5 text-xs">💵 इस Bill में जमा करें</button>
+                <button onclick="openSavedPrintPreview('${type}', '${escapeHtml(b.id)}')" class="btn-blue py-2.5 text-xs">🖨️ Print / PDF</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderKhataPayments(type) {
+      const isPurchase = type === 'purchase';
+      const list = state.payments.filter(p => p.type === type).slice().reverse();
+      return `
+        ${renderSubHeader(isPurchase ? 'खरीदारी में जमा किये' : 'Payment Receive')}
+        <div class="p-3 space-y-2.5 pb-8">
+          ${list.length === 0 ? `
+            <div class="premium-card p-5 text-center text-sm text-slate-500">अभी कोई payment entry नहीं है।</div>
+          ` : list.map(p => `
+            <div class="premium-card p-3.5 text-sm space-y-1">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>${escapeHtml(p.partyName)}</span>
+                <span class="text-emerald-700">${formatIntCurrency(p.amount)}</span>
+              </div>
+              <div class="text-xs text-slate-500">Bill: ${escapeHtml(p.billId)} • ${escapeHtml(p.date)}</div>
+              ${p.note ? `<div class="text-xs text-slate-600">Note: ${escapeHtml(p.note)}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderKhataAll() {
+      const k = getKhataSummary();
+      const all = [
+        ...state.purchases.map(x => ({ ...x, _type: 'purchase' })),
+        ...state.sales.map(x => ({ ...x, _type: 'sale' }))
+      ];
+      return `
+        ${renderSubHeader('सभी खाता / Summary')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="premium-card p-3.5 text-sm space-y-1">
+            <div class="text-rose-600 font-bold">देना बाकी: ${formatIntCurrency(k.denaBaki)}</div>
+            <div class="text-emerald-700 font-bold">लेना बाकी: ${formatIntCurrency(k.lenaBaki)}</div>
+            <div class="text-blue-800 font-bold">अब तक का कुल लेन-देन: ${formatIntCurrency(k.totalLenDen)}</div>
+          </div>
+          <button onclick="printKhataSummary()" class="btn-primary w-full py-3 text-sm">🖨️ PRINT / PDF KHATA SUMMARY</button>
+          <div class="space-y-2">
+            ${all.map(b => `
+              <div class="premium-card p-3 text-xs space-y-1">
+                <div class="flex justify-between font-bold text-sm">
+                  <span>${escapeHtml(b.id)} (${b._type === 'purchase' ? 'Purchase' : 'Sale'})</span>
+                  <span>${escapeHtml(b.date)}</span>
+                </div>
+                <div>पार्टी: ${escapeHtml(b.partyName)}</div>
+                <div>कुल: ${formatIntCurrency(b.total)} | जमा: ${formatIntCurrency(b.paid)} | <span class="text-rose-600 font-bold">बाकी: ${formatIntCurrency(b.due)}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. PAYMENT ENTRY
+    // =========================================================================
+    function renderPaymentEntry() {
+      return `
+        ${renderSubHeader('Payment Entry')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="text-sm font-semibold text-slate-600 px-1">पहले चुनें: किस खाता में जमा करना है</div>
+          <button onclick="navigate('payment-form-purchase')" class="menu-row w-full p-4 text-sm font-bold flex items-center justify-between">
+            <span class="flex items-center gap-2.5"><span>📦</span><span>खरीदारी में जमा किये — हमें देना है</span></span><span>›</span>
+          </button>
+          <button onclick="navigate('payment-form-sale')" class="menu-row w-full p-4 text-sm font-bold flex items-center justify-between">
+            <span class="flex items-center gap-2.5"><span>💰</span><span>SALE में जमा / RECEIVE — हमें लेना है</span></span><span>›</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderPaymentForm(type) {
+      const isPurchase = type === 'purchase';
+      const pendingBills = (isPurchase ? state.purchases : state.sales).filter(b => Number(b.due) > 0);
+      return `
+        ${renderSubHeader(isPurchase ? 'Supplier Payment' : 'Payment Receive')}
+        <div class="p-3 space-y-3 pb-8">
+          ${pendingBills.length === 0 ? `
+            <div class="premium-card p-5 text-center text-slate-500 text-sm">कोई pending bill नहीं है।</div>
+          ` : `
+            <div class="premium-card p-4 space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Bill / Party चुनें:</label>
+                <select id="payBillSelect" class="box-input">
+                  ${pendingBills.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.id)} — ${escapeHtml(b.partyName)} (बाकी: ₹${b.due})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">जमा राशि (₹):</label>
+                <input id="payAmountInput" type="number" min="1" class="box-input font-bold" placeholder="Amount dalein..." />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Note / Remarks (Optional):</label>
+                <input id="payNoteInput" type="text" class="box-input" placeholder="Cash / UPI / Bank..." />
+              </div>
+              <button onclick="submitPaymentForm('${type}')" class="btn-primary w-full py-3 text-sm">💾 SAVE PAYMENT</button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openBillPaymentModal(type, billId) {
+      const list = type === 'purchase' ? state.purchases : state.sales;
+      const b = list.find(x => x.id === billId);
+      if (!b) return;
+      openModal('इस BILL में जमा करें', `
+        <div class="space-y-3">
+          <div class="text-sm bg-slate-100 p-3 rounded-xl">
+            <div><strong>Bill:</strong> ${escapeHtml(b.id)}</div>
+            <div><strong>पार्टी:</strong> ${escapeHtml(b.partyName)}</div>
+            <div class="text-rose-600 font-bold">बाकी: ${formatIntCurrency(b.due)}</div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700">जमा राशि (₹)</label>
+            <input id="modalPayAmt" type="number" min="1" max="${b.due}" class="box-input mt-1 font-bold" value="${b.due}" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700">Note</label>
+            <input id="modalPayNote" type="text" class="box-input mt-1" placeholder="Cash / UPI..." />
+          </div>
+          <button onclick="applyPayment('${type}', '${escapeHtml(b.id)}', document.getElementById('modalPayAmt').value, document.getElementById('modalPayNote').value, true)" class="btn-emerald w-full py-2.5 text-sm">SAVE JAMA</button>
+        </div>
+      `);
+    }
+
+    function submitPaymentForm(type) {
+      applyPayment(type, document.getElementById('payBillSelect').value, document.getElementById('payAmountInput').value, document.getElementById('payNoteInput').value, false);
+    }
+
+    function applyPayment(type, billId, rawAmount, note, fromModal) {
+      const amount = Number(rawAmount || 0);
+      if (amount <= 0) { showToast('Enter valid amount'); return; }
+      const list = type === 'purchase' ? state.purchases : state.sales;
+      const bill = list.find(x => x.id === billId);
+      if (!bill) return;
+      bill.paid = Number(bill.paid || 0) + amount;
+      bill.due = Math.max(0, Number(bill.total) - bill.paid);
+      state.payments.push({ id: `PAY-${String(state.counters.payment++).padStart(5, '0')}`, type, billId, partyName: bill.partyName, amount, note: (note || '').trim(), date: formatNow() });
+      saveData();
+      if (fromModal) closeModal();
+      showToast(`₹${amount} जमा saved!`);
+      navigate('khata');
+    }
+
+    // =========================================================================
+    // 6. PRODUCT / RATE LIST
+    // =========================================================================
+    function renderProductList() {
+      const editing = editingProductId ? state.products.find(p => p.id === editingProductId) : null;
+      return `
+        ${renderSubHeader('Product / Rate List')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="premium-card p-4 space-y-2.5">
+            <input id="pName" type="text" class="box-input" placeholder="Product Name (e.g. Ns Lower)" value="${editing ? escapeHtml(editing.name) : ''}" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="pSize" type="text" class="box-input" placeholder="Size (e.g. 26/30)" value="${editing ? escapeHtml(editing.size) : ''}" />
+              <input id="pRate" type="number" step="any" class="box-input" placeholder="Sale Rate (₹)" value="${editing ? editing.rate : ''}" />
+            </div>
+            <input id="pMin" type="number" class="box-input" placeholder="Minimum Qty" value="${editing ? editing.minQty : '10'}" />
+            <button onclick="saveProductFromForm()" class="btn-primary w-full py-3 text-sm">${editing ? 'UPDATE PRODUCT' : '+ SAVE PRODUCT'}</button>
+          </div>
+          <div class="space-y-2.5">
+            ${state.products.map((p, idx) => `
+              <div class="premium-card p-3.5 space-y-2">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <div class="font-extrabold text-sm text-slate-900">${idx + 1}. ${escapeHtml(p.name)} <span class="text-blue-700">(${escapeHtml(p.size)})</span></div>
+                    <div class="text-xs text-slate-500 mt-0.5">Min: ${p.minQty} pcs • Stock: ${p.stock || 0} • ${escapeHtml(p.date)}</div>
+                  </div>
+                  <div class="text-base font-extrabold text-emerald-700">₹${p.rate}</div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  <button onclick="viewProduct(${p.id})" class="btn-soft py-2 text-xs">VIEW</button>
+                  <button onclick="startEditProduct(${p.id})" class="btn-amber py-2 text-xs">EDIT</button>
+                  <button onclick="deleteProduct(${p.id})" class="py-2 rounded-xl bg-rose-100 text-rose-700 font-bold text-xs">DELETE</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProductFromForm() {
+      const name = document.getElementById('pName').value.trim();
+      const size = document.getElementById('pSize').value.trim();
+      const rate = Number(document.getElementById('pRate').value || 0);
+      const minQty = Number(document.getElementById('pMin').value || 10);
+      if (!name || !size) { showToast('Enter Product Name & Size'); return; }
+      if (editingProductId) {
+        const p = state.products.find(x => x.id === editingProductId);
+        if (p) { p.name = name; p.size = size; p.rate = rate; p.minQty = minQty; p.date = formatNow(); }
+        editingProductId = null;
+        showToast('Product updated!');
+      } else {
+        state.products.push({ id: state.counters.product++, name, size, rate, minQty, stock: 0, date: formatNow() });
+        showToast('Product saved!');
+      }
+      saveData();
+      render();
+    }
+
+    function viewProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      openModal('Product Details', `
+        <div class="space-y-1.5 text-sm text-slate-800">
+          <div><strong>Product:</strong> ${escapeHtml(p.name)}</div>
+          <div><strong>Size:</strong> ${escapeHtml(p.size)}</div>
+          <div><strong>Sale Rate:</strong> ₹${p.rate}</div>
+          <div><strong>Minimum Qty:</strong> ${p.minQty} pcs</div>
+          <div><strong>Current Stock:</strong> ${p.stock || 0} pcs</div>
+          <div><strong>Date:</strong> ${escapeHtml(p.date)}</div>
+        </div>
+      `);
+    }
+
+    function startEditProduct(id) { editingProductId = id; window.scrollTo(0, 0); render(); }
+    function deleteProduct(id) { state.products = state.products.filter(x => x.id !== id); saveData(); showToast('Product deleted'); render(); }
+
+    // =========================================================================
+    // 7. OTHER SCREENS
+    // =========================================================================
+    function renderReturns() {
+      return `
+        ${renderSubHeader('All Returns')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="premium-card p-4 space-y-2.5">
+            <select id="retType" class="box-input"><option value="Sale Return">Sale Return</option><option value="Purchase Return">Purchase Return</option></select>
+            <input id="retParty" class="box-input" placeholder="Party / Customer Name" />
+            <input id="retProd" class="box-input" placeholder="Product & Size" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="retQty" type="number" class="box-input" placeholder="Qty" value="1" />
+              <input id="retAmt" type="number" class="box-input" placeholder="Amount (₹)" />
+            </div>
+            <button onclick="saveReturn()" class="btn-primary w-full py-2.5 text-sm">SAVE RETURN</button>
+          </div>
+          ${state.returns.length === 0 ? `<div class="text-sm text-slate-500 px-1">कोई return record नहीं है।</div>` : `
+            <div class="space-y-2">
+              ${state.returns.slice().reverse().map(r => `
+                <div class="premium-card p-3 text-xs">
+                  <div class="font-bold text-rose-600">${escapeHtml(r.type)} — ${escapeHtml(r.id)}</div>
+                  <div>पार्टी: ${escapeHtml(r.party)} | Product: ${escapeHtml(r.product)}</div>
+                  <div>Qty: ${r.qty} | Amount: ₹${r.amount} | ${escapeHtml(r.date)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function saveReturn() {
+      state.returns.push({
+        id: `RET-${String(state.counters.return++).padStart(4, '0')}`,
+        type: document.getElementById('retType').value,
+        party: document.getElementById('retParty').value.trim() || 'Party',
+        product: document.getElementById('retProd').value.trim() || 'Item',
+        qty: Number(document.getElementById('retQty').value || 1),
+        amount: Number(document.getElementById('retAmt').value || 0),
+        date: formatNow()
+      });
+      saveData(); showToast('Return saved!'); render();
+    }
+
+    function renderStock() {
+      return `
+        ${renderSubHeader('Stock Summary')}
+        <div class="p-3 space-y-2 pb-8">
+          ${state.products.map(p => {
+            const low = Number(p.stock || 0) <= Number(p.minQty || 10);
+            return `
+              <div class="premium-card p-3.5 ${low ? 'border-rose-300 bg-rose-50/40' : ''} flex justify-between items-center">
+                <div>
+                  <div class="font-bold text-sm text-slate-900">${escapeHtml(p.name)} (${escapeHtml(p.size)})</div>
+                  <div class="text-xs text-slate-500">Rate: ₹${p.rate} • Min: ${p.minQty} pcs</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-extrabold text-base ${low ? 'text-rose-600' : 'text-emerald-700'}">${p.stock || 0} pcs</div>
+                  ${low ? `<div class="text-[10px] font-bold text-rose-600">LOW STOCK</div>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderInvoices() {
+      const all = [
+        ...state.sales.map(s => ({ ...s, _type: 'sale' })),
+        ...state.purchases.map(p => ({ ...p, _type: 'purchase' }))
+      ];
+      return `
+        ${renderSubHeader('Invoice History')}
+        <div class="p-3 space-y-2.5 pb-8">
+          ${all.length === 0 ? `<div class="premium-card p-4 text-center text-sm text-slate-500">No invoices yet.</div>` : all.slice().reverse().map(b => `
+            <div class="premium-card p-3.5 text-xs space-y-1.5">
+              <div class="flex justify-between items-center font-bold text-sm">
+                <span>${escapeHtml(b.id)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full ${b.gstEnabled ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">${b.gstEnabled ? `GST ${b.gstRate || 5}%` : 'Non-GST'}</span>
+              </div>
+              <div class="text-slate-600">पार्टी: ${escapeHtml(b.partyName)} • ${formatIntCurrency(b.total)} • ${escapeHtml(b.date)}</div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="openSavedPrintPreview('${b._type}', '${escapeHtml(b.id)}', false)" class="btn-outline py-2">👁️ Print View</button>
+                <button onclick="openSavedPrintPreview('${b._type}', '${escapeHtml(b.id)}', true)" class="btn-emerald py-2">⬇️ Save PDF</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderShopInfo() {
+      return `
+        ${renderSubHeader('Shop Information')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="premium-card p-4 space-y-3">
+            <div><label class="text-xs font-bold text-slate-700">Shop Name</label><input id="shName" class="box-input mt-1" value="${escapeHtml(state.shop.name)}" /></div>
+            <div><label class="text-xs font-bold text-slate-700">Mobile Number</label><input id="shPhone" class="box-input mt-1" value="${escapeHtml(state.shop.phone)}" /></div>
+            <div><label class="text-xs font-bold text-slate-700">Address</label><input id="shAddr" class="box-input mt-1" value="${escapeHtml(state.shop.address)}" /></div>
+            <div><label class="text-xs font-bold text-slate-700">GST Number (Optional)</label><input id="shGst" class="box-input mt-1 uppercase" value="${escapeHtml(state.shop.gstNo)}" /></div>
+            <button onclick="saveShopInfo()" class="btn-primary w-full py-3 text-sm">💾 SAVE SHOP DETAILS</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveShopInfo() {
+      state.shop.name = document.getElementById('shName').value.trim() || 'S K HOSIERY';
+      state.shop.displayName = state.shop.name;
+      state.shop.phone = document.getElementById('shPhone').value.trim();
+      state.shop.address = document.getElementById('shAddr').value.trim();
+      state.shop.gstNo = document.getElementById('shGst').value.trim().toUpperCase();
+      saveData(); showToast('Shop details updated!'); render();
+    }
+
+    function renderReports() {
+      const k = getKhataSummary();
+      return `
+        ${renderSubHeader('Business Reports')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="premium-card p-3.5"><div class="text-xs text-slate-500">Total Sale</div><div class="text-lg font-extrabold text-emerald-700">${formatIntCurrency(k.totalSale)}</div></div>
+            <div class="premium-card p-3.5"><div class="text-xs text-slate-500">Total Purchase</div><div class="text-lg font-extrabold text-amber-600">${formatIntCurrency(k.totalPurchase)}</div></div>
+            <div class="premium-card p-3.5"><div class="text-xs text-slate-500">देना बाकी</div><div class="text-lg font-extrabold text-rose-600">${formatIntCurrency(k.denaBaki)}</div></div>
+            <div class="premium-card p-3.5"><div class="text-xs text-slate-500">लेना बाकी</div><div class="text-lg font-extrabold text-blue-700">${formatIntCurrency(k.lenaBaki)}</div></div>
+          </div>
+          <div class="premium-card p-4 text-sm space-y-1.5">
+            <div>Total Products / Sizes: <strong>${state.products.length}</strong></div>
+            <div>Total Sale Bills: <strong>${state.sales.length}</strong></div>
+            <div>Total Purchase Bills: <strong>${state.purchases.length}</strong></div>
+            <div>Total Payment Entries: <strong>${state.payments.length}</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOfflineData() {
+      const sizeKb = (JSON.stringify(state).length / 1024).toFixed(2);
+      return `
+        ${renderSubHeader('Offline Data')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="premium-card p-4 space-y-2 text-sm">
+            <div>Storage Engine: <strong>localStorage</strong></div>
+            <div>Data Size: <strong>${sizeKb} KB</strong></div>
+            <div>Products: <strong>${state.products.length}</strong> | Bills: <strong>${state.sales.length + state.purchases.length}</strong></div>
+          </div>
+          <button onclick="resetDemoData()" class="btn-amber w-full py-3 text-sm">🔄 RESET TO DEMO DATA</button>
+          <button onclick="clearAllData()" class="w-full py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">🗑️ CLEAR ALL DATA</button>
+        </div>
+      `;
+    }
+
+    function resetDemoData() { state = JSON.parse(JSON.stringify(DEFAULT_DATA)); saveData(); showToast('Demo data restored'); render(); }
+    function clearAllData() {
+      state = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), products: [], sales: [], purchases: [], payments: [], returns: [], counters: { sale: 1, purchase: 1, payment: 1, return: 1, product: 1 } };
+      saveData(); showToast('All data cleared'); render();
+    }
+
+    function renderBackup() {
+      return `
+        ${renderSubHeader('Backup / Recovery')}
+        <div class="p-3 space-y-3 pb-8">
+          <div class="premium-card p-4 space-y-3">
+            <p class="text-xs text-slate-600">Download a JSON backup file of all your bills, products, rates, and khata entries.</p>
+            <button onclick="downloadBackup()" class="btn-emerald w-full py-3 text-sm">⬇️ DOWNLOAD BACKUP (JSON)</button>
+            <hr class="border-slate-200" />
+            <p class="text-xs text-slate-600">Restore data from a previously saved backup JSON file:</p>
+            <input type="file" accept=".json" onchange="restoreBackup(event)" class="text-xs w-full" />
+          </div>
+        </div>
+      `;
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SK_Hosiery_Backup_${formatNow().replace(/[: ]/g, '_')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup downloaded!');
+    }
+
+    function restoreBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.products)) {
+            state = parsed; saveData(); showToast('Backup restored successfully!'); navigate('home');
+          } else { showToast('Invalid backup file'); }
+        } catch (err) { showToast('Error reading backup file'); }
+      };
+      reader.readAsText(file);
+    }
+
+    render();
+  </script>
+</body>
+</html>
